@@ -51,7 +51,12 @@ app.post('/add-item', function(req,res) {
 
 //display View Item page
 app.get('/view-item', function(req, res) {
-    res.render('page/view-item');
+    var item = items[req.query.selectedItem];
+    if (item) {
+        res.render('page/view-item', {item: item });
+    } else {
+        res.redirect('/');
+    }
 });
 
 //display Edit Item page
