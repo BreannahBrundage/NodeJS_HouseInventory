@@ -36,16 +36,24 @@ app.get('/add-location', function(req, res) {
     res.render('page/add-location');
 });
 
+
+/**
+ * Adds a valid location to the inventory.
+ * @param location The name of the location.
+ */
+function addLocation(location) {
+    if (location && location.trim() !== '') {
+        locations.push(location.trim());
+    }
+}
+
 /**
  * Validates and adds a new location to the inventory.
  * @param req The request containing the location name.
  * @param res The response used to redirect to the homepage when finished.
  */
 app.post('/add-location', function(req, res) {
-    var location = req.body.location;
-    if (location && location.trim() !== '') {
-        locations.push(location.trim());
-    }
+    addLocation(req.body.location);
     res.redirect('/');
 });
 
@@ -59,6 +67,16 @@ app.get('/add-item', function(req, res) {
 });
 
 /**
+ * Adds a valid item to the inventory.
+ * @param item The item being added.
+ */
+function addItem(item) {
+    if (item.name.trim() !== '' && item.quantity >= 1 && locations.includes(item.location)) {
+        items.push(item);
+    }
+}
+
+/**
  * Validates and adds a new item to the inventory list.
  * @param req The request containing the new items information.
  * @param res The response used to redirect to the homepage.
@@ -70,11 +88,18 @@ app.post('/add-item', function(req,res) {
         location: req.body.location,
         details: req.body.details
     };
-    if (item.name.trim() !== '' && item.quantity >= 1 && locations.includes(item.location)){
-        items.push(item);
-    }
+    addItem(item);
     res.redirect('/');
 });
+
+/**
+ * Retrieves the selected item from the inventory.
+ * @param index The index of the selected item.
+ * @return The selected item.
+ */
+function viewItem(index) {
+    return items[index];
+}
 
 /**
  * Displays the information of the selected inventory item.
@@ -82,7 +107,7 @@ app.post('/add-item', function(req,res) {
  * @param res The response used to the display the item to the user.
  */
 app.get('/view-item', function(req, res) {
-    var item = items[req.query.selectedItem];
+    var item = viewItem(req.query.selectedItem);
     if (item) {
         res.render('page/view-item', {item: item });
     } else {
@@ -145,7 +170,20 @@ app.post('/remove-item', function(req, res){
 });
 
 //starts the web application on port 8080
-app.listen(8080, function () {
-	console.log('App listening on port 8080!');
-});
+if (require.main === module) {
+    app.listen(8080, function () {
+        console.log("App listening on port 8080!");
+    });
+}
+
+//export the application for testing
+module.exports = {
+    app: app,
+    addLocation: addLocation,
+    locations: locations,
+    addItem: addItem,
+    items: items,
+    viewItem: viewItem
+};
+
 
