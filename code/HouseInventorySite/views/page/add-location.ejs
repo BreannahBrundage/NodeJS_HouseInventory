@@ -12,14 +12,17 @@
         <br>
         <h1>Add Location</h1>
         <br>
+
+    <!-- Form used to add a new location to the inventory -->
     <form action="/add-location" method="POST">
-        <!-- Location Input -->
+
+        <!-- Location Input, required field for the location name -->
         <label>Location:</label>
-        <input type="text" name="location">
+        <input type="text" name="location" required>
 
         <br>
         <br>
-        <!-- Buttons -->
+        <!-- Buttons, allows users to add a location or cancel and go back to the homepage -->
         <button type="submit" class="btn btn-primary">Add</button>
         <a href="/" class="btn btn-primary">Cancel</a>
     </form>
