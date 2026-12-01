@@ -61,7 +61,34 @@ app.get('/view-item', function(req, res) {
 
 //display Edit Item page
 app.get('/edit-item', function(req, res) {
-    res.render('page/edit-item');
+    var index = req.query.selectedItem;
+    var item = items[index];
+
+    if (item) {
+        res.render('page/edit-item',  {
+            item: item, 
+            index: index, 
+            locations: locations
+        });
+    } else {
+        res.redirect('/');
+    }
+});
+
+//save the changes to selected item
+app.post('/edit-item', function(req, res) {
+    var index = req.body.index;
+
+    if (items[index] && req.body.name.trim() !== '' &&
+        req.body.quantity >= 1 && locations.includes(req.body.location)) {
+        items[index] = {
+            name: req.body.name,
+            quantity: req.body.quantity,
+            location: req.body.location,
+            details: req.body.details
+        };
+    }
+    res.redirect('/');
 });
 
 //start the web app
