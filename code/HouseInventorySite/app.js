@@ -2,17 +2,19 @@
 var express = require('express');
 var app = express();
 app.set('view engine', 'ejs');
+
 //store inventory locations
 var locations = [];
+
 //store inventory items
 var items =[];
 
-//setup bodyparser to extra data from form posts
+//setup bodyparser to extract data from form posts
 var bodyParser = require('body-parser');
 app.use(bodyParser.urlencoded({ extended: true })); 
 
 /**
- * Displays the homepage and searches for items by name input.
+ * Displays the homepage with searches for locations and items by input.
  * @param req The request containing the search text.
  * @param res The response used to display the homepage.
  */
@@ -25,12 +27,20 @@ app.get('/', function(req, res) {
     });
 });
 
-//display Add Location page
+/**
+ * Displays the Add Location page.
+ * @param req The request to open the Add Location page.
+ * @param res The response used to display the page UI.
+ */
 app.get('/add-location', function(req, res) {
     res.render('page/add-location');
 });
 
-//add a new location
+/**
+ * Validates and adds a new location to the inventory.
+ * @param req The request containing the location name.
+ * @param res The response used to redirect to the homepage when finished.
+ */
 app.post('/add-location', function(req, res) {
     var location = req.body.location;
     if (location && location.trim() !== '') {
@@ -39,12 +49,20 @@ app.post('/add-location', function(req, res) {
     res.redirect('/');
 });
 
-//display Add Item page
+/**
+ * Displays the Add Item page with previously added locations.
+ * @param req The request to open the Add Item page.
+ * @param res The response used to display the page for tbe user.
+ */
 app.get('/add-item', function(req, res) {
     res.render('page/add-item', { locations: locations });
 });
 
-//add a new item
+/**
+ * Validates and adds a new item to the inventory list.
+ * @param req The request containing the new items information.
+ * @param res The response used to redirect to the homepage.
+ */
 app.post('/add-item', function(req,res) {
     var item = {
         name: req.body.name,
@@ -58,7 +76,11 @@ app.post('/add-item', function(req,res) {
     res.redirect('/');
 });
 
-//display View Item page
+/**
+ * Displays the information of the selected inventory item.
+ * @param req The request containing the selected items index.
+ * @param res The response used to the display the item to the user.
+ */
 app.get('/view-item', function(req, res) {
     var item = items[req.query.selectedItem];
     if (item) {
@@ -68,7 +90,11 @@ app.get('/view-item', function(req, res) {
     }
 });
 
-//display Edit Item page
+/**
+ * Displays the Edit Item page with the selected items information available to modify.
+ * @param req The request containing the selected items index.
+ * @param res The response used to display the Edit Item page to the user.
+ */
 app.get('/edit-item', function(req, res) {
     var index = req.query.selectedItem;
     var item = items[index];
@@ -84,7 +110,11 @@ app.get('/edit-item', function(req, res) {
     }
 });
 
-//save the changes to selected item
+/**
+ * Validates and saves changes made to the selected item.
+ * @param req The request containing the updated items information.
+ * @param res The response used to redirect back to the homepage.
+ */
 app.post('/edit-item', function(req, res) {
     var index = req.body.index;
 
@@ -101,7 +131,7 @@ app.post('/edit-item', function(req, res) {
 });
 
 /**
- * Removes the selected item from the inventory and redirected the user to the homepage.
+ * Removes the selected item from the inventory list.
  * @param req The request containing the selected item.
  * @param res The response used the redirect the user.
  */
@@ -114,7 +144,7 @@ app.post('/remove-item', function(req, res){
     res.redirect('/');
 });
 
-//start the web app
+//starts the web application on port 8080
 app.listen(8080, function () {
 	console.log('App listening on port 8080!');
 });
