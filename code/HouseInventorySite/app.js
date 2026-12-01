@@ -11,9 +11,18 @@ var items =[];
 var bodyParser = require('body-parser');
 app.use(bodyParser.urlencoded({ extended: true })); 
 
-//route to index page
+/**
+ * Displays the homepage and searches for items by name input.
+ * @param req The request containing the search text.
+ * @param res The response used to display the homepage.
+ */
 app.get('/', function(req, res) {
-    res.render('page/index', { locations: locations, items: items});
+    var search = req.query.search || '';
+    res.render('page/index', {
+        locations: locations,
+        items: items,
+        search: search
+    });
 });
 
 //display Add Location page
