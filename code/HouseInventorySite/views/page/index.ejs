@@ -25,11 +25,11 @@
 			<br>
 
 			<!-- Search Bar -->
-			 <div>
+			 <form action="/" method="GET">
 				<label>Search:</label>
-				<input type="text" placeholder="Enter item name">
-				<button class="btn btn-primary">Search</button>
-			 </div>
+				<input type="text" name="search" placeholder="Enter item">
+				<button type="submit" class="btn btn-primary">Search</button>
+			 </form>
 
 			 <br>
 
@@ -59,10 +59,12 @@
 					<h3>Items</h3>
 					<div class="border p-3" style="height: 250px;">
 						<% for (var i = 0; i < items.length; i++) { %>
+							<% if (items[i].name.toLowerCase().includes(search.toLowerCase())) { %>
 							<div>
 								<input type="radio" name="selectedItem" value="<%= i %>">
 								<%= items[i].name %>
 							</div>
+							<% } %>
 						<% } %>
 				  </div>
 			   </div>
