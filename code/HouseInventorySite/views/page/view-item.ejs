@@ -10,16 +10,16 @@
         <br>
         <!-- Read Only Fields -->
         <label>Item Name:</label>
-        <input type="text" name="name" readonly>
+        <input type="text" name="name" value="<%= item.name %>" readonly>
         <br><br>
         <label>Quantity:</label>
-        <input type="number" name="quantity" readonly>
+        <input type="number" name="quantity" value="<%= item.quantity %>" readonly>
         <br><br>
         <label>Location:</label>
-        <input type="text" name="location" readonly>
+        <input type="text" name="location" value="<%= item.location %>" readonly>
         <br><br>
         <label>Details:</label>
-        <textarea name="details" rows="4" cols="25" readonly></textarea>
+        <textarea name="details" rows="4" cols="25" readonly><%= item.details %></textarea>
         <br><br>
         <!-- Buttons -->
         <a href="/" class="btn btn-primary">Back to Homepage</a>

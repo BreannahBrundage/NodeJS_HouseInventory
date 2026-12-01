@@ -41,6 +41,8 @@
 
 			  <br> 
 
+			  <form action="/view-item" method="GET">
+
 			  <!-- Locations and Items -->
 			   <div class="row">
 
@@ -48,7 +50,7 @@
 				 <div class="col-md-6">
 					<h3>Locations</h3>
 					<div class="border p-3" style="height: 250px;">
-						<p>No locations added yet</p>
+						<p style="white-space: pre-line;"><%= locations.join('\n') %></p>
 					</div>
 				 </div>
 
@@ -56,7 +58,12 @@
 				  <div class="col-md-6">
 					<h3>Items</h3>
 					<div class="border p-3" style="height: 250px;">
-						<p>No items added yet</p>
+						<% for (var i = 0; i < items.length; i++) { %>
+							<div>
+								<input type="radio" name="selectedItem" value="<%= i %>">
+								<%= items[i].name %>
+							</div>
+						<% } %>
 				  </div>
 			   </div>
             </div>
@@ -65,12 +72,12 @@
 			   <!-- Botton Page Buttons -->
 				<div class="row">
 					<div class="col text-center">
-						<a href="/view-item" class="btn btn-primary">View Item</a>
-					    <a href="/edit-item" class="btn btn-primary">Edit Item</a>
+						<button type="submit" class="btn btn-primary">View Item</button>
+					    <button type="submit" formaction="/edit-item" class="btn btn-primary">Edit Item</button>
 					    <button type="submit" formaction="/remove-item" formmethod="POST" class="btn btn-primary">Remove Item</button>
 					</div>
 				</div>
-			
+			  </form>
 		</div>
 
 		<!-- Bootstrap core JavaScript -->
@@ -78,4 +85,3 @@
 		<script src="/js/bootstrap.min.js"></script>
 	</body>
 </html>
-
