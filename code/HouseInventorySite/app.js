@@ -91,6 +91,20 @@ app.post('/edit-item', function(req, res) {
     res.redirect('/');
 });
 
+/**
+ * Removes the selected item from the inventory and redirected the user to the homepage.
+ * @param req The request containing the selected item.
+ * @param res The response used the redirect the user.
+ */
+app.post('/remove-item', function(req, res){
+    var index = req.body.selectedItem;
+
+    if (items[index]) {
+        items.splice(index, 1);
+    }
+    res.redirect('/');
+});
+
 //start the web app
 app.listen(8080, function () {
 	console.log('App listening on port 8080!');
