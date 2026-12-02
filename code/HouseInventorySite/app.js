@@ -13,6 +13,17 @@ var items =[];
 var bodyParser = require('body-parser');
 app.use(bodyParser.urlencoded({ extended: true })); 
 
+
+/**
+ * Determines if an item matches the search.
+ * @param item The inventory item.
+ * @param search The search text entered by the user.
+ * @return The item matches the search or not.
+ */
+function searchItem(item, search) {
+    return item.name.toLowerCase().includes(search.toLowerCase());
+}
+
 /**
  * Displays the homepage with searches for locations and items by input.
  * @param req The request containing the search text.
@@ -23,7 +34,8 @@ app.get('/', function(req, res) {
     res.render('page/index', {
         locations: locations,
         items: items,
-        search: search
+        search: search,
+        searchItem: searchItem
     });
 });
 
@@ -36,16 +48,24 @@ app.get('/add-location', function(req, res) {
     res.render('page/add-location');
 });
 
+
+/**
+ * Adds a valid location to the inventory.
+ * @param location The name of the location.
+ */
+function addLocation(location) {
+    if (location && location.trim() !== '') {
+        locations.push(location.trim());
+    }
+}
+
 /**
  * Validates and adds a new location to the inventory.
  * @param req The request containing the location name.
  * @param res The response used to redirect to the homepage when finished.
  */
 app.post('/add-location', function(req, res) {
-    var location = req.body.location;
-    if (location && location.trim() !== '') {
-        locations.push(location.trim());
-    }
+    addLocation(req.body.location);
     res.redirect('/');
 });
 
@@ -59,6 +79,16 @@ app.get('/add-item', function(req, res) {
 });
 
 /**
+ * Adds a valid item to the inventory.
+ * @param item The item being added.
+ */
+function addItem(item) {
+    if (item.name.trim() !== '' && item.quantity >= 1 && locations.includes(item.location)) {
+        items.push(item);
+    }
+}
+
+/**
  * Validates and adds a new item to the inventory list.
  * @param req The request containing the new items information.
  * @param res The response used to redirect to the homepage.
@@ -70,11 +100,18 @@ app.post('/add-item', function(req,res) {
         location: req.body.location,
         details: req.body.details
     };
-    if (item.name.trim() !== '' && item.quantity >= 1 && locations.includes(item.location)){
-        items.push(item);
-    }
+    addItem(item);
     res.redirect('/');
 });
+
+/**
+ * Retrieves the selected item from the inventory.
+ * @param index The index of the selected item.
+ * @return The selected item.
+ */
+function viewItem(index) {
+    return items[index];
+}
 
 /**
  * Displays the information of the selected inventory item.
@@ -82,7 +119,7 @@ app.post('/add-item', function(req,res) {
  * @param res The response used to the display the item to the user.
  */
 app.get('/view-item', function(req, res) {
-    var item = items[req.query.selectedItem];
+    var item = viewItem(req.query.selectedItem);
     if (item) {
         res.render('page/view-item', {item: item });
     } else {
@@ -111,6 +148,18 @@ app.get('/edit-item', function(req, res) {
 });
 
 /**
+ * Validates and updates an existing inventory item.
+ * @param index The index of the selected item.
+ * @param item The updated item information.
+ */
+function editItem(index, item) {
+    if (items[index] && item.name.trim() !== '' &&
+        item.quantity >= 1 && locations.includes(item.location)) {
+        items[index] = item;
+        }
+}
+
+/**
  * Validates and saves changes made to the selected item.
  * @param req The request containing the updated items information.
  * @param res The response used to redirect back to the homepage.
@@ -118,17 +167,25 @@ app.get('/edit-item', function(req, res) {
 app.post('/edit-item', function(req, res) {
     var index = req.body.index;
 
-    if (items[index] && req.body.name.trim() !== '' &&
-        req.body.quantity >= 1 && locations.includes(req.body.location)) {
-        items[index] = {
-            name: req.body.name,
-            quantity: req.body.quantity,
-            location: req.body.location,
-            details: req.body.details
-        };
-    }
+    var item = {
+        name: req.body.name,
+        quantity: req.body.quantity,
+        location: req.body.location,
+        details: req.body.details
+    };
+    editItem(index, item);
     res.redirect('/');
 });
+
+/**
+ * Removes the selected item from the inventory.
+ * @param index The index of the selected item.
+ */
+function removeItem(index) {
+    if (items[index]) {
+        items.splice(index, 1);
+    }
+}
 
 /**
  * Removes the selected item from the inventory list.
@@ -138,14 +195,28 @@ app.post('/edit-item', function(req, res) {
 app.post('/remove-item', function(req, res){
     var index = req.body.selectedItem;
 
-    if (items[index]) {
-        items.splice(index, 1);
-    }
+    removeItem(index);
     res.redirect('/');
 });
 
 //starts the web application on port 8080
-app.listen(8080, function () {
-	console.log('App listening on port 8080!');
-});
+if (require.main === module) {
+    app.listen(8080, function () {
+        console.log("App listening on port 8080!");
+    });
+}
+
+//export the application for testing
+module.exports = {
+    app: app,
+    addLocation: addLocation,
+    locations: locations,
+    addItem: addItem,
+    items: items,
+    viewItem: viewItem,
+    editItem: editItem,
+    removeItem: removeItem,
+    searchItem: searchItem
+};
+
 

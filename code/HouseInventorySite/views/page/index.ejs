@@ -59,7 +59,7 @@
 					<h3>Items</h3>
 					<div class="border p-3" style="height: 250px;">
 						<% for (var i = 0; i < items.length; i++) { %>
-							<% if (items[i].name.toLowerCase().includes(search.toLowerCase())) { %>
+							<% if (searchItem(items[i], search)) { %>
 							<div>
 								<input type="radio" name="selectedItem" value="<%= i %>">
 								<%= items[i].name %>
