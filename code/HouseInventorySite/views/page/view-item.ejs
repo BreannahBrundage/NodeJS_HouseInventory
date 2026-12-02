@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Item</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container text-center">
+        <h1>View Item</h1>
+        <br>
+        <!-- Displays the selected items information in readonly fields -->
+        <label>Item Name:</label>
+        <input type="text" name="name" value="<%= item.name %>" readonly>
+        <br><br>
+        <label>Quantity:</label>
+        <input type="number" name="quantity" value="<%= item.quantity %>" readonly>
+        <br><br>
+        <label>Location:</label>
+        <input type="text" name="location" value="<%= item.location %>" readonly>
+        <br><br>
+        <label>Details:</label>
+        <textarea name="details" rows="4" cols="25" readonly><%= item.details %></textarea>
+        <br><br>
+        <!-- Button which allows users to navigate back to the homepage -->
+        <a href="/" class="btn btn-primary">Back to Homepage</a>
+        
+    </div>
+
+</body>
+</html>

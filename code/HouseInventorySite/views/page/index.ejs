@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>House Inventory System-COMP 4420</title>
+		<meta name="description" content="A simple website for example purposes">
+		<meta name="author" content="Comp 2300">
+		<!-- Bootstrap CSS Reset -->
+		<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" rel="stylesheet">
+	</head>
+	<body>
+		<!-- Navigation -->
+		<nav class="navbar navbar-expand-lg navbar-dark bg-dark static-top">
+			  <ul class="navbar-nav">
+				<li class="nav-item active">
+				  <a class="nav-link" href="/">Home</a>
+				</li>
+			  </ul>
+		</nav>
+		
+		<!-- Content -->
+		<div class="container">
+			<h1 class="text-center">House Inventory System</h1>
+
+			<br>
+
+			<!-- Search Bar, allows the user to search for a specific item in the inventory list by name -->
+			 <form action="/" method="GET">
+				<label>Search:</label>
+				<input type="text" name="search" placeholder="Enter item">
+				<button type="submit" class="btn btn-primary">Search</button>
+			 </form>
+
+			 <br>
+
+			 <!-- Add Buttons -->
+			  <div class="text-center">
+				<a href="/add-item" class="btn btn-primary">Add Item</a>
+				<a href="/add-location" class="btn btn-primary">Add Location</a>
+			  </div>
+
+			  <br> 
+
+			  <form action="/view-item" method="GET">
+
+			  <!-- Locations and Items -->
+			   <div class="row">
+
+				<!-- Location Box, displays all locations added to the inventory list -->
+				 <div class="col-md-6">
+					<h3>Locations</h3>
+					<div class="border p-3" style="height: 250px;">
+						<p style="white-space: pre-line;"><%= locations.join('\n') %></p>
+					</div>
+				 </div>
+
+				 <!-- Items Box, displays the items located in the inventory that match the search -->
+				  <div class="col-md-6">
+					<h3>Items</h3>
+					<div class="border p-3" style="height: 250px;">
+						<% for (var i = 0; i < items.length; i++) { %>
+							<% if (searchItem(items[i], search)) { %>
+							<div>
+								<input type="radio" name="selectedItem" value="<%= i %>">
+								<%= items[i].name %>
+							</div>
+							<% } %>
+						<% } %>
+				  </div>
+			   </div>
+            </div>
+			   <br>
+
+			   <!-- Botton Page Buttons, provides buttons to view, edit and remove a selected item in the inventory -->
+				<div class="row">
+					<div class="col text-center">
+						<button type="submit" class="btn btn-primary">View Item</button>
+					    <button type="submit" formaction="/edit-item" class="btn btn-primary">Edit Item</button>
+					    <button type="submit" formaction="/remove-item" formmethod="POST" class="btn btn-primary">Remove Item</button>
+					</div>
+				</div>
+			  </form>
+		</div>
+
+		<!-- Bootstrap core JavaScript -->
+		<script src="/js/jquery.min.js"></script>
+		<script src="/js/bootstrap.min.js"></script>
+	</body>
+</html>

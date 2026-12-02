@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Add Location</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container text-center">
+        
+        <br>
+        <h1>Add Location</h1>
+        <br>
+
+    <!-- Form used to add a new location to the inventory -->
+    <form action="/add-location" method="POST">
+
+        <!-- Location Input, required field for the location name -->
+        <label>Location:</label>
+        <input type="text" name="location" required>
+
+        <br>
+        <br>
+        <!-- Buttons, allows users to add a location or cancel and go back to the homepage -->
+        <button type="submit" class="btn btn-primary">Add</button>
+        <a href="/" class="btn btn-primary">Cancel</a>
+    </form>
+    </div>
+</body>
+</html>
