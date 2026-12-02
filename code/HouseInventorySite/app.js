@@ -13,6 +13,17 @@ var items =[];
 var bodyParser = require('body-parser');
 app.use(bodyParser.urlencoded({ extended: true })); 
 
+
+/**
+ * Determines if an item matches the search.
+ * @param item The inventory item.
+ * @param search The search text entered by the user.
+ * @return The item matches the search or not.
+ */
+function searchItem(item, search) {
+    return item.name.toLowerCase().includes(search.toLowerCase());
+}
+
 /**
  * Displays the homepage with searches for locations and items by input.
  * @param req The request containing the search text.
@@ -23,7 +34,8 @@ app.get('/', function(req, res) {
     res.render('page/index', {
         locations: locations,
         items: items,
-        search: search
+        search: search,
+        searchItem: searchItem
     });
 });
 
@@ -136,6 +148,18 @@ app.get('/edit-item', function(req, res) {
 });
 
 /**
+ * Validates and updates an existing inventory item.
+ * @param index The index of the selected item.
+ * @param item The updated item information.
+ */
+function editItem(index, item) {
+    if (items[index] && item.name.trim() !== '' &&
+        item.quantity >= 1 && locations.includes(item.location)) {
+        items[index] = item;
+        }
+}
+
+/**
  * Validates and saves changes made to the selected item.
  * @param req The request containing the updated items information.
  * @param res The response used to redirect back to the homepage.
@@ -143,17 +167,25 @@ app.get('/edit-item', function(req, res) {
 app.post('/edit-item', function(req, res) {
     var index = req.body.index;
 
-    if (items[index] && req.body.name.trim() !== '' &&
-        req.body.quantity >= 1 && locations.includes(req.body.location)) {
-        items[index] = {
-            name: req.body.name,
-            quantity: req.body.quantity,
-            location: req.body.location,
-            details: req.body.details
-        };
-    }
+    var item = {
+        name: req.body.name,
+        quantity: req.body.quantity,
+        location: req.body.location,
+        details: req.body.details
+    };
+    editItem(index, item);
     res.redirect('/');
 });
+
+/**
+ * Removes the selected item from the inventory.
+ * @param index The index of the selected item.
+ */
+function removeItem(index) {
+    if (items[index]) {
+        items.splice(index, 1);
+    }
+}
 
 /**
  * Removes the selected item from the inventory list.
@@ -163,9 +195,7 @@ app.post('/edit-item', function(req, res) {
 app.post('/remove-item', function(req, res){
     var index = req.body.selectedItem;
 
-    if (items[index]) {
-        items.splice(index, 1);
-    }
+    removeItem(index);
     res.redirect('/');
 });
 
@@ -183,7 +213,10 @@ module.exports = {
     locations: locations,
     addItem: addItem,
     items: items,
-    viewItem: viewItem
+    viewItem: viewItem,
+    editItem: editItem,
+    removeItem: removeItem,
+    searchItem: searchItem
 };
 
 
